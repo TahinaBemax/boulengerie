@@ -1,0 +1,11 @@
+.image{
+    width: 100%;
+    height: 180px;
+    background: #efecec
+}
+.product{
+    padding: 0;
+    background: #fff;
+    box-shadow: 0 0 5px 0px #dbd7d7;
+    border-radius: 5px 5px 0 0;
+}

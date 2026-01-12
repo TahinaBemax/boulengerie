@@ -1,0 +1,37 @@
+<div th:replace="backoffice/fragments/header :: header('Produit', '')"></div>
+
+<div class="container">
+    <h1 class="text-center">Produit</h1>
+    <a href="/produits/form">Inserer produit</a>
+
+    <table class="table bg-white p-1">
+        <thead>
+        <tr class="text-center">
+            <th scope="col">#</th>
+            <th scope="col">Nom produit</th>
+            <th scope="col">Prix</th>
+            <th scope="col">Categorie</th>
+            <th scope="col" colspan="2">Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="produit : ${produits}" class="text-center">
+            <th th:text="${produit.id}" scope="row"></th>
+            <td th:text="${produit.nomProduit}"></td>
+            <td th:text="${produit.prix}"></td>
+            <td>
+                <a th:href="@{/produits/form(id=${produit.id})}">
+                    <i class="bi bi-pen-fill"></i>
+                </a>
+            </td>
+            <td>
+                <a th:href="@{/produits/delete/{id}(id=${produit.id})}">
+                    <i class="bi bi-trash-fill"></i>
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div th:replace="backoffice/fragments/footer :: footer"></div>

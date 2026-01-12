@@ -1,0 +1,37 @@
+<div th:replace="backoffice/fragments/header :: header('Produit', '')"></div>
+<link rel="stylesheet" th:href="@{/css/production-style.css}">
+
+<div class="container-fluid ">
+    <h1 class="text-center" th:text="${production.id != null} ? 'Modification production' : 'Création d\'un production'">Categorie</h1>
+
+    <div class="form-container d-flex align-items-center justify-content-center w-100 flex-column">
+        <form th:action="@{/productions}" th:object="${production}" method="post">
+            <a href="/productions">Retour</a>
+            <input type="hidden" th:field="*{id}">
+
+            <div class="mb-3">
+                <label for="produit" class="form-label">Produit</label>
+                <select th:field="*{produit}" id="produit" class="form-select">
+                    <option value="">Choose...</option>
+                    <option th:each="p : ${produits}" th:value="${p.getId()}" th:text="${p.getNomProduit()}"></option>
+                </select>
+                <div th:if="${#fields.hasErrors('produit')}" th:errors="*{produit}" class="alert alert-danger mt-1"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="nomProduit" class="form-label">Qte</label>
+                <input type="number" th:field="*{qte}" class="form-control" id="nomProduit">
+                <div th:if="${#fields.hasErrors('qte')}" th:errors="*{qte}" class="alert alert-danger mt-1"></div>
+            </div>
+
+            <div th:if="${errorMessage != null}" th:text="${errorMessage}" class="alert alert-danger mt-1"></div>
+
+            <div class="d-flex flex-column align-items-center justify-content-center">
+                <button type="submit" class="btn btn-primary mb-2 w-100">Enregistrer</button>
+                <a href="/productions" class="btn btn-outline-warning w-100">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div th:replace="backoffice/fragments/footer :: footer"></div>

@@ -1,0 +1,24 @@
+<div th:replace="backoffice/fragments/header :: header('Form ingredient', '')"></div>
+
+<div class="container">
+    <h1 th:text="${ingredient.id != null} ? 'Modification ingredient' : 'Création d\'un ingredient'">Ingredient</h1>
+    <div class="form-container">
+        <form th:action="@{/ingredients}" th:object="${ingredient}" method="post">
+            <input type="hidden" th:field="*{id}">
+            <div class="mb-3">
+                <label for="ingredient" class="form-label">Nom de l'ingredient</label>
+                <input type="text" th:field="*{nom}" class="form-control" id="ingredient">
+                <div th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}" class="alert alert-danger mt-1"></div>
+            </div>
+            <div class="mb-3">
+                <label for="unite_mesure" class="form-label">Unité de mésure</label>
+                <input type="text" th:field="*{unite_mesure}" class="form-control" id="unite_mesure">
+                <div th:if="${#fields.hasErrors('unite_mesure')}" th:errors="*{unite_mesure}"
+                     class="alert alert-danger mt-1"></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+        </form>
+    </div>
+</div>
+
+<div th:replace="backoffice/fragments/footer :: footer"></div>

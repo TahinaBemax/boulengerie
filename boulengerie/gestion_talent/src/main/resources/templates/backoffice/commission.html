@@ -1,0 +1,80 @@
+<div th:replace="/backoffice/fragments/header :: header('Vendeur', '')"></div>
+
+<div class="container" th:if="${error == null}">
+    <h3 class="text-center p-3 bg-white shadow-sm rounded-2 my-2">Vendeur</h3>
+    <div class="filtre my-3 bg-white p-2 shadow-sm" >
+        <h3 class="text-secondary">Filtre</h3>
+
+        <form th:action="@{/vendeurs/commission}" method="get">
+            <div class="">
+                <label for="dateDebut" class="form-label">Date debut</label>
+                <input type="date" name="debut" class="form-control" th:value="${debut}" id="dateDebut">
+
+                <label for="dateFin" class="form-label">Date fin</label>
+                <input type="date" name="fin" class="form-control" th:value="${fin}" id="dateFin">
+            </div>
+
+            <div>
+                <label for="sexe" class="form-label">Sexe</label>
+                <select class="form-select" name="idSexe" id="sexe">
+                    <option value="">Tous</option>
+                    <option th:each="s : ${sexes}"
+                            th:value="${s.getId()}"
+                            th:text="${s.getSexe()}"
+                            th:selected="${idSexe != null && s.getId() == idSexe}">Sexe</option>
+                </select>
+            </div>
+
+            <div class="my-2">
+                <button type="submit" class="btn btn-primary">Filtrer</button>
+            </div>
+        </form>
+    </div>
+
+    <h3 class="text-center bg-white p-3 rounded-2">Total commission par vendeur</h3>
+    <table class="table bg-white shadow-sm">
+        <thead>
+            <tr class="text-center bg-body-tertiary">
+                <th scope="col">Total homme</th>
+                <th scope="col">Total femme</th>
+            </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${sommes.size() > 0}" class="text-center">
+            <td th:text="${#numbers.formatCurrency(sommes.get('homme'))}"></td>
+            <td th:text="${#numbers.formatCurrency(sommes.get('femme'))}"></td>
+        </tr>
+        <tr th:if="${vendeurs != null && vendeurs.size() == 0}">
+            <td colspan="5" class="text-info text-center">Aucun(e)</td>
+        </tr>
+        </tbody>
+    </table>
+
+
+
+    <table class="table bg-white shadow-sm">
+        <thead>
+        <tr><td colspan="3">Detail</td></tr>
+        <tr class="text-center bg-body-tertiary">
+            <th scope="col">Nom vendeur</th>
+            <th scope="col">Sexe</th>
+            <th scope="col">Total Commission</th>
+
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${vendeurs.size() > 0}" th:each="v : ${vendeurs}" class="text-center">
+            <td th:text="${v.getVendeur().getNomVendeur()}">Mark</td>
+            <td th:text="${v.getVendeur().getSexe().getSexe()}"></td>
+            <td th:text="${#numbers.formatCurrency(v.getCommission())}"></td>
+        </tr>
+        <tr th:if="${vendeurs != null && vendeurs.size() == 0}">
+            <td colspan="5" class="text-info text-center">Aucun(e)</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<div class="alert alert-danger text-center my-5 w-100"
+     th:if="${error != null}" th:text="${error}"></div>
+
+<div th:replace="backoffice/fragments/footer :: footer"></div>

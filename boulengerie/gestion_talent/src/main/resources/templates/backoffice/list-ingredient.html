@@ -1,0 +1,36 @@
+<div th:replace="backoffice/fragments/header :: header('List ingredient', '')"></div>
+
+<div class="container">
+    <h1>Ingredient</h1>
+    <a href="/ingredients/form">Inserer ingredient</a>
+
+    <table class="table">
+        <thead>
+        <tr class="text-center">
+            <th scope="col">#</th>
+            <th scope="col">Nom</th>
+            <th scope="col">Unite de mésure</th>
+            <th scope="col" colspan="2">Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="ingredient : ${ingredients}" class="text-center">
+            <th th:text="${ingredient.id}" scope="row"></th>
+            <td th:text="${ingredient.nom}"></td>
+            <td th:text="${ingredient.unite_mesure}"></td>
+            <td>
+                <a th:href="@{/ingredients/form?id=${ingredient.id}}">
+                    <i class="bi bi-pen-fill"></i>
+                </a>
+            </td>
+            <td>
+                <a th:href="@{/ingredients/delete/{id}(id=${ingredient.id})}">
+                    <i class="bi bi-trash-fill"></i>
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div th:replace="backoffice/fragments/footer :: footer"></div>

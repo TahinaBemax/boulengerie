@@ -1,0 +1,10 @@
+form{
+    background: #fff;
+    padding: 20px;
+    border-radius: 5px;
+    width: 40%;
+}
+
+form select {
+    cursor: pointer;
+}

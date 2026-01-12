@@ -1,0 +1,76 @@
+<div th:replace="backoffice/fragments/header :: header('Vente', '')"></div>
+
+<div class="container" th:if="${error == null}">
+    <h1 class="text-center">Vente</h1>
+    <div class="filtre my-3 bg-white p-2 shadow-sm" >
+        <h3 class="text-secondary">Filtre</h3>
+
+        <form th:action="@{/ventes}" method="get">
+            <div class="">
+                <label for="prodtuits" class="form-label">Categorie</label>
+                <select class="form-select" id="prodtuits" name="categorieId" aria-label="Default select example">
+                    <option value="" selected>Tous</option>
+
+                    <option th:each="r : ${categories}"
+                            th:value="${r.getId()}"
+                            th:text="${r.getCategorie()}"
+                            th:selected="${categorieId != null && categorieId.equals(r.id)}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="">
+                <label for="sous-categorie" class="form-label">Sous categorie</label>
+                <select class="form-select" id="sous-categorie" name="sousCategoryId" aria-label="Default select example">
+                    <option value="" selected>Tous</option>
+                    <option th:each="r : ${sousCategories}"
+                            th:value="${r.getId()}"
+                            th:text="${r.getNom()}"
+                            th:selected="${sousCategoryId != null && sousCategoryId.equals(r.id)}"></option>
+                </select>
+            </div>
+
+            <div class="my-2">
+                <button type="submit" class="btn btn-primary">Filtrer</button>
+            </div>
+        </form>
+    </div>
+
+    <h1 class="text-center bg-white p-3">Liste vente</h1>
+    <table class="table bg-white shadow-sm">
+        <thead>
+        <tr>
+            <td colspan="5">
+                <a class="link-info" href="/ventes/form">Créer</a>
+            </td>
+        </tr>
+        <tr class="text-center bg-body-tertiary">
+            <th scope="col">Nom produit</th>
+            <th scope="col">Nom client</th>
+            <th scope="col">Nom vendeur</th>
+            <th scope="col">Qte</th>
+            <th scope="col">Commission</th>
+            <th scope="col">Prix</th>
+            <th scope="col">Date</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${ventes.size() > 0}" th:each="p : ${ventes}" class="text-center">
+            <td th:text="${p.getProduit().getNomProduit()}">Mark</td>
+            <td th:text="${p.getClient().getNomClient()}">Mark</td>
+            <td th:text="${p.getVendeur().getNomVendeur()}">Mark</td>
+            <td th:text="${p.getQte()}"></td>
+            <td th:text="${p.getCommission()}"></td>
+            <td th:text="${#numbers.formatCurrency(p.getProduit().getPrix())}"></td>
+            <td th:text="${p.getVenduLe()}"></td>
+        </tr>
+        <tr th:if="${ventes != null && ventes.size() == 0}">
+            <td colspan="5" class="text-info text-center">Aucun(e)</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<div class="alert alert-danger text-center my-5 w-100"
+     th:if="${error != null}" th:text="${error}"></div>
+
+<div th:replace="backoffice/fragments/footer :: footer"></div>

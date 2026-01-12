@@ -1,0 +1,40 @@
+<div th:replace="backoffice/fragments/header :: header('Achat ingredient', '')"></div>
+
+<div class="container">
+    <h2 class="text-center">Historique achat ingredient</h2>
+    <a href="/achat-ingredients/form">Acheter un ingredient</a>
+
+    <table class="table bg-white p-1">
+        <thead>
+        <tr class="text-center py-3 bg-info">
+            <th scope="col">#</th>
+            <th scope="col">Ingredient</th>
+            <th scope="col">Qte</th>
+            <th scope="col">Date D'achat</th>
+            <th scope="col">Prix Unitaire</th>
+            <th scope="col" colspan="2">Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="achat : ${achats}" class="text-center">
+            <th th:text="${achat.id}" scope="row"></th>
+            <td th:text="${achat.getIngredient().getNom()}"></td>
+            <td th:text="${achat.getQte()}"></td>
+            <td th:text="${achat.getAcheteLe()}"></td>
+            <td th:text="${achat.getPrixUnitaire()}"$></td>
+            <td>
+                <a th:href="@{/achat-ingredients/form(id=${achat.id})}">
+                    <i class="bi bi-pen-fill"></i>
+                </a>
+            </td>
+            <td>
+                <a th:href="@{/achat-ingredients/delete/{id}(id=${achat.id})}">
+                    <i class="bi bi-trash-fill"></i>
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div th:replace="backoffice/fragments/footer :: footer"></div>

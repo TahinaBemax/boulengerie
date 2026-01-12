@@ -1,0 +1,36 @@
+<div th:replace="backoffice/fragments/header :: header('Produit recommande', '')"></div>
+<link rel="stylesheet" th:href="@{/css/produit-style.css}">
+
+<div class="container-fluid d-flex flex-column align-items-center justify-content-center h-100">
+  <h3 class="text-center bg-white p-3 shadow-sm rounded-2" th:text="${pr.id != null} ? 'Modification produit recommande' : 'Création d\'un produit recommande'">Categorie</h3>
+
+
+  <div class="form-container d-flex align-items-center justify-content-center w-100 flex-column">
+    <form th:action="@{/produit_recommandes/save}" th:object="${pr}" method="post">
+      <div class="alert alert-danger " th:if="${error != null }" th:text="${error}"></div>
+      <input type="hidden" th:field="*{id}">
+
+      <div class="mb-3">
+        <label for="produit" class="form-label">Liste produits</label>
+        <select th:field="*{produit}" id="produit" class="form-select">
+          <option value="">Choose...</option>
+          <option th:each="p : ${produits}" th:value="${p.getId()}" th:text="${p.getNomProduit()}"></option>
+        </select>
+        <div th:if="${#fields.hasErrors('produit')}" th:errors="*{produit}" class="alert alert-danger mt-1"></div>
+      </div>
+
+      <div class="mb-3">
+        <label for="date" class="form-label">Date du recommandation:</label>
+        <input type="date" th:field="*{recommandeLe}" class="form-control" id="date">
+        <div th:if="${#fields.hasErrors('recommandeLe')}" th:errors="*{recommandeLe}" class="alert alert-danger mt-1"></div>
+      </div>
+
+      <div class="d-flex flex-column align-items-center justify-content-center">
+        <button type="submit" class="btn btn-primary mb-2 w-100">Enregistrer</button>
+        <a href="/produit_recommandes" type="reset" class="btn btn-outline-warning w-100">Annuler</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div th:replace="backoffice/fragments/footer :: footer"></div>

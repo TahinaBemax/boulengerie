@@ -1,0 +1,61 @@
+<div th:replace="backoffice/fragments/header :: header('Produit', '')"></div>
+<link rel="stylesheet" th:href="@{/css/produit-style.css}">
+
+<div class="container-fluid ">
+    <h1 class="text-center" th:text="${vente.id != null} ? 'Modification vente' : 'insertion vente'">Categorie</h1>
+    <a href="/produits">retour</a>
+
+    <div class="form-container d-flex align-items-center justify-content-center w-100 flex-column" th:if="${error == null}">
+        <form th:action="@{/ventes/save}" th:object="${vente}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <div class="mb-3">
+                <label for="vendeur" class="form-label">Vendeur</label>
+                <select th:field="*{vendeur}" id="vendeur" class="form-select">
+                    <option value="">Choose...</option>
+                    <option th:each="c : ${vendeurs}" th:value="${c.getId()}" th:text="${c.getNomVendeur()}"></option>
+                </select>
+                <div th:if="${#fields.hasErrors('vendeur')}" th:errors="*{vendeur}" class="alert alert-danger mt-1"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="category" class="form-label">Produit</label>
+                <select th:field="*{produit}" id="category" class="form-select">
+                    <option value="">Choose...</option>
+                    <option th:each="c : ${produits}" th:value="${c.getId()}" th:text="${c.getNomProduit()}"></option>
+                </select>
+                <div th:if="${#fields.hasErrors('produit')}" th:errors="*{produit}" class="alert alert-danger mt-1"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="client" class="form-label">Client</label>
+                <select th:field="*{client}" id="client" class="form-select">
+                    <option value="">Choose...</option>
+                    <option th:each="c : ${clients}" th:value="${c.getId()}" th:text="${c.getNomClient()}"></option>
+                </select>
+                <div th:if="${#fields.hasErrors('client')}" th:errors="*{client}" class="alert alert-danger mt-1"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="commission" class="form-label">Commission</label>
+                <input type="number" th:field="*{commission}" class="form-control" id="commission">
+                <div th:if="${#fields.hasErrors('commission')}" th:errors="*{commission}" class="alert alert-danger mt-1"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="qte" class="form-label">Qte</label>
+                <input type="number" th:field="*{qte}" class="form-control" id="qte">
+                <div th:if="${#fields.hasErrors('qte')}" th:errors="*{qte}" class="alert alert-danger mt-1"></div>
+            </div>
+
+            <div class="d-flex flex-column align-items-center justify-content-center">
+                <button type="submit" class="btn btn-primary mb-2 w-100">Enregistrer</button>
+                <button type="reset" class="btn btn-outline-warning w-100">Annuler</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="alert alert-danger my-5" th:if="${error != null}" th:text="${error}"></div>
+</div>
+
+<div th:replace="backoffice/fragments/footer :: footer"></div>

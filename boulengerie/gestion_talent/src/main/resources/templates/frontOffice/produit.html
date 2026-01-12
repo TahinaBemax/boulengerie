@@ -1,0 +1,34 @@
+<div th:replace="frontOffice/fragments/header :: header('Menu du jour', '')"></div>
+<link rel="stylesheet" th:href="@{/css/frontoffice/produits.css}">
+
+<div class="container bg-white p-2">
+    <h3 class="text-center text-info">Menu du jour</h3>
+
+    <div class="row justify-content-center gap-3" th:if="${error == null}">
+      <div class="col-2 product pb-1" th:each="p : ${produits}">
+          <div class="image">
+              <img src="" alt="">
+          </div>
+
+          <div class="info d-flex flex-column">
+              <span class="text-center" th:text="${p.getNomProduit()}"></span>
+              <span class="text-center fw-bold" th:text="${#numbers.formatCurrency(p.getPrix())}"></span>
+          </div>
+
+          <div class="btn-container p-1">
+              <form th:action="@{/commandes/panier}" method="post">
+                  <input type="hidden" name="idProd" th:value="${p.getId()}">
+
+                  <div class="d-flex ">
+                      <label class="form-label" for="qte">Qte:</label>
+                      <input type="number" id="qte" name="qte" value="1"  class="form-control w-75 d-inline text-center">
+                  </div>
+                  <button type="submit" class="btn btn-primary mt-2 w-100">Ajouter au commande</button>
+              </form>
+          </div>
+      </div>
+
+  </div>
+</div>
+
+<div th:replace="backoffice/fragments/footer :: footer"></div>

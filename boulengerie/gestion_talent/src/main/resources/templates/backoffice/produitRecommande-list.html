@@ -1,0 +1,61 @@
+<div th:replace="backoffice/fragments/header :: header('Produit Recommandes', '')"></div>
+
+<div class="container">
+    <h1 class="text-center">Produit</h1>
+
+    <div class="filtre my-3 bg-white p-2 shadow-sm" >
+        <h3 class="text-secondary">Filtré par mois et année</h3>
+
+        <form action="/produit_recommandes" method="get">
+            <div class="">
+                <label for="date" class="form-label">Date</label>
+                <input type="date" name="date" class="form-control" th:value="${date}" id="date">
+            </div>
+            <div class="">
+                <label for="prodtuits" class="form-label">Inclure tous les mois</label>
+                <select class="form-select" id="prodtuits" name="onlyYear" aria-label="Default select example">
+                    <option value="1" th:selected="${tous != null && tous == 1}">Oui </option>
+                    <option value="0" th:selected="${tous != null && tous == 0}">non </option>
+                </select>
+            </div>
+            <div class="my-2">
+                <button type="submit" class="btn btn-primary">Filtrer</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="bg-white p-2 my-2">
+        <a href="/produit_recommandes/form" class="btn btn-outline-info">Inserer produit au recommandation</a>
+    </div>
+
+    <table class="table bg-white p-1">
+        <thead>
+        <tr class="text-center p-2 bg-secondary">
+            <th scope="col">Nom produit </th>
+            <th scope="col">Date</th>
+            <th scope="col" colspan="2">Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${produits.size() > 0}" th:each="p : ${produits}" class="text-center">
+            <td th:text="${p.getProduit().getNomProduit()}" scope="row"></td>
+            <td th:text="${p.getRecommandeLe()}"></td>
+            <td>
+                <a th:href="@{/produit_recommandes/form(id=${p.id})}">
+                    <i class="bi bi-pen-fill"></i>
+                </a>
+            </td>
+            <td>
+                <a th:href="@{/produit_recommandes/delete/{id}(id=${p.id})}">
+                    <i class="bi bi-trash-fill"></i>
+                </a>
+            </td>
+        </tr>
+        <tr th:unless="${produits.size() > 0}">
+            <td colspan="3" class="text-center text-warning">Aucun(e)</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div th:replace="backoffice/fragments/footer :: footer"></div>

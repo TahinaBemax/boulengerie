@@ -1,0 +1,78 @@
+<div th:replace="backoffice/fragments/header :: header('Production', '')"></div>
+
+<div class="container">
+    <h1 class="text-center">Production</h1>
+
+    <div class="filtre my-3 bg-white p-2 shadow-sm">
+        <h3 class="text-secondary">Filtre</h3>
+        <form th:action="@{/productions}" method="get">
+            <div class="">
+                <label for="prodtuits" class="form-label">Categorie</label>
+                <select class="form-select" id="prodtuits" name="categorieId" aria-label="Default select example">
+                    <option value="" selected>Tous</option>
+
+                    <option th:each="r : ${categories}"
+                            th:value="${r.getId()}"
+                            th:text="${r.getCategorie()}"
+                            th:selected="${categorieId != null && categorieId.equals(r.id)}">
+                    </option>
+                </select>
+            </div>
+            <div class="">
+                <label for="ingredient" class="form-label">Ingredient</label>
+                <select class="form-select" id="ingredient" name="ingredientId" aria-label="Default select example">
+                    <option value="" selected>Tous</option>
+                    <option th:each="r : ${ingredients}"
+                            th:value="${r.getId()}"
+                            th:text="${r.getNom()}"
+                            th:selected="${ingredientId != null && ingredientId.equals(r.id)}"></option>
+                </select>
+            </div>
+
+            <div class="my-2">
+                <button type="submit" class="btn btn-primary">Filtrer</button>
+            </div>
+        </form>
+    </div>
+
+    <h1 class="text-center bg-white p-3">Liste production</h1>
+    <table class="table bg-white shadow-sm">
+        <thead>
+        <tr>
+            <td colspan="5">
+                <a class="link-info" href="/productions/form">Créer</a>
+            </td>
+        </tr>
+        <tr class="text-center bg-body-tertiary">
+            <th scope="col">Nom produit</th>
+            <th scope="col">Prix</th>
+            <th scope="col">Qte</th>
+            <th scope="col">Date de production</th>
+            <th scope="col" colspan="2">Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${productions.size() > 0}" th:each="p : ${productions}" class="text-center">
+            <td th:text="${p.getProduit().getNomProduit()}">Mark</td>
+            <td th:text="${#numbers.formatCurrency(p.getProduit().getPrix())}"></td>
+            <td th:text="${p.getQte()}"></td>
+            <td th:text="${p.getProduitLe()}"></td>
+            <td class="border-start">
+                <a th:href="@{/productions/form(id=${p.id})}">
+                    <i class="bi bi-pen-fill"></i>
+                </a>
+            </td>
+            <td class="border-start">
+                <a th:href="@{/productions/delete/{id}(id=${p.id})}">
+                    <i class="bi bi-trash-fill"></i>
+                </a>
+            </td>
+        </tr>
+        <tr th:if="${productions != null && productions.size() == 0}">
+            <td colspan="5" class="text-info text-center">Aucun(e)</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div th:replace="backoffice/fragments/footer :: footer"></div>

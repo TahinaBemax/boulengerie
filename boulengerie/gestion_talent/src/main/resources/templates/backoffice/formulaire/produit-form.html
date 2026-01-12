@@ -1,0 +1,41 @@
+<div th:replace="backoffice/fragments/header :: header('Produit', '')"></div>
+<link rel="stylesheet" th:href="@{/css/produit-style.css}">
+
+<div class="container-fluid ">
+    <h1 class="text-center" th:text="${produit.id != null} ? 'Modification produit' : 'Création d\'un produit'">Categorie</h1>
+    <a href="/produits">Voir liste produits</a>
+
+    <div class="form-container d-flex align-items-center justify-content-center w-100 flex-column">
+        <form th:action="@{/produits}" th:object="${produit}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <div class="mb-3">
+                <label for="category" class="form-label">Categorie</label>
+                <select th:field="*{category}" id="category" class="form-select">
+                    <option value="">Choose...</option>
+                    <option th:each="c : ${categories}" th:value="${c.getId()}" th:text="${c.getCategorie()}"></option>
+                </select>
+                <div th:if="${#fields.hasErrors('category')}" th:errors="*{category}" class="alert alert-danger mt-1"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="nomProduit" class="form-label">Nom produit</label>
+                <input type="text" th:field="*{nomProduit}" class="form-control" id="nomProduit">
+                <div th:if="${#fields.hasErrors('nomProduit')}" th:errors="*{nomProduit}" class="alert alert-danger mt-1"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="prix" class="form-label">Prix</label>
+                <input type="number" th:field="*{prix}" step="any" class="form-control" id="prix">
+                <div th:if="${#fields.hasErrors('prix')}" th:errors="*{nomProduit}" class="alert alert-danger mt-1"></div>
+            </div>
+
+            <div class="d-flex flex-column align-items-center justify-content-center">
+                <button type="submit" class="btn btn-primary mb-2 w-100">Enregistrer</button>
+                <button type="reset" class="btn btn-outline-warning w-100">Annuler</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div th:replace="backoffice/fragments/footer :: footer"></div>

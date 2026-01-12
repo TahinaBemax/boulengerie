@@ -1,0 +1,63 @@
+<div th:replace="backoffice/fragments/header :: header('Historique', '')"></div>
+
+<div class="container" th:if="${error == null}">
+    <h1 class="text-center">Vente</h1>
+    <div class="filtre my-3 bg-white p-2 shadow-sm" >
+        <h3 class="text-secondary">Filtre</h3>
+
+        <form th:action="@{/historiquePrix}" method="get">
+            <div>
+                <label class="form-label" for="produit">Produit</label>
+                <select class="form-select" name="idProduit" id="produit">
+                    <option value="">Tous</option>
+                    <option th:each="p : ${produits}"
+                            th:value="${p.getId()}"
+                            th:text="${p.getNomProduit()}"
+                            th:selected="${idProduit != null && p.getId() == idProduit}"></option>
+
+                </select>
+            </div>
+            <div class="">
+                <label for="debut" class="form-label">Date debut</label>
+                <input type="date" name="debut" class="form-control" th:value="${debut}" id="debut">
+            </div>
+
+            <div class="">
+                <label for="fin" class="form-label">Date fin</label>
+                <input type="date" name="fin" class="form-control" th:value="${fin}" id="fin">
+            </div>
+            <div class="my-2">
+                <button type="submit" class="btn btn-primary">Filtrer</button>
+            </div>
+        </form>
+    </div>
+
+    <h1 class="text-center bg-white p-3">Historique</h1>
+    <table class="table bg-white shadow-sm">
+        <thead>
+
+        <tr class="text-center bg-body-tertiary">
+            <th scope="col">Ancien prix</th>
+            <th scope="col">Prix actuel</th>
+            <th scope="col">Date</th>
+            <th scope="col">Nom produit</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${ historiques.size() > 0}" th:each="h : ${historiques}" class="text-center">
+            <td th:text="${h.getAncienPrix()}">Mark</td>
+            <td th:text="${h.getPrixActuel()}">Mark</td>
+            <td th:text="${h.getDateModification()}">Mark</td>
+            <td th:text="${h.getProduit().getNomProduit()}"></td>
+
+        </tr>
+        <tr th:if="${historiques != null && historiques.size() == 0}">
+            <td colspan="5" class="text-info text-center">Aucun(e)</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<div class="alert alert-danger text-center my-5 w-100"
+     th:if="${error != null}" th:text="${error}"></div>
+
+<div th:replace="backoffice/fragments/footer :: footer"></div>

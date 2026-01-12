@@ -1,0 +1,23 @@
+<div th:replace="backoffice/fragments/header :: header('Ingredient', '')"></div>
+
+<div class="container">
+    <h1 th:text="${vendeur.id != null} ? 'Modification vendeur' : 'Création d\'un vendeur'"></h1>
+    <a href="/vendeurs"><-- Back</a>
+
+    <div th:if="${error != null}" class="alert alert-danger" th:text="${error}"></div>
+
+    <div class="form-container bg-white p-3 shadow-sm rounded-1">
+        <form th:action="@{/vendeur}" th:object="${vendeur}" method="post" th:if="${error == null}">
+            <input type="hidden" th:field="*{id}">
+
+            <div class="mb-3">
+                <label for="categorie" class="form-label">Nom vendeur</label>
+                <input type="text" th:field="*{nomVendeur}" class="form-control" id="categorie">
+                <div th:if="${#fields.hasErrors('nomVendeur')}" th:errors="*{nomVendeur}" class="alert alert-danger mt-1"></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+        </form>
+    </div>
+</div>
+
+<div th:replace="backoffice/fragments/footer :: footer"></div>

@@ -1,0 +1,42 @@
+<div th:replace="backoffice/fragments/header :: header('Vendeur', '')"></div>
+
+<div class="container">
+    <h3 class="text-center bg-white p-3">Vendeur</h3>
+
+    <div th:if="${error != null}" class="alert alert-danger" th:text="${error}"></div>
+
+    <table class="table bg-white shadow-sm" th:if="${error == null}">
+        <thead>
+        <tr>
+            <td colspan="5">
+                <a class="link-info" href="/vendeurs/form">Créer</a>
+            </td>
+        </tr>
+        <tr class="text-center bg-body-tertiary">
+            <th scope="col">Nom vendeur</th>
+            <th scope="col" colspan="2">Action</th>
+        </tr>
+        </thead>
+        <tbody>
+            <tr th:if="${vendeurs.size() > 0}" th:each="v : ${vendeurs}" class="text-center">
+                <td th:text="${v.getNomVendeur()}">Mark</td>
+                <td class="border-start">
+                    <a th:href="@{/vendeurs/form(id=${v.getId()})}">
+                        <i class="bi bi-pen-fill"></i>
+                    </a>
+                </td>
+                <td class="border-start">
+                    <a th:href="@{/vendeurs/delete/{id}(id=${v.getId()})}">
+                        <i class="bi bi-trash-fill"></i>
+                    </a>
+                </td>
+            </tr>
+
+            <tr th:if="${vendeurs != null && vendeurs.size() == 0}">
+                <td colspan="5" class="text-info text-center">Aucun(e)</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div th:replace="backoffice/fragments/footer :: footer"></div>

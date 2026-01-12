@@ -1,0 +1,57 @@
+<div th:replace="backoffice/fragments/header :: header('Client', '')"></div>
+
+<div class="container" th:if="${error == null}">
+    <h3 class="text-center bg-white p-3 shadow-sm rounded-2 my-2">Client</h3>
+
+    <div class="filtre my-3 bg-white p-2 shadow-sm rounded-2">
+        <h3 class="text-secondary">Filtre</h3>
+
+        <form th:action="@{/clients}" method="get">
+            <div class="">
+                <label for="prodtuits" class="form-label">Produits</label>
+                <select class="form-select" id="prodtuits" name="produitId" aria-label="Default select example">
+                    <option value="" selected>Tous</option>
+                    <option th:each="r : ${produits}"
+                            th:value="${r.getId()}"
+                            th:text="${r.getNomProduit()}"
+                            th:selected="${produitId != null && produitId.equals(r.id)}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="">
+                <label for="date" class="form-label">Date d'achat du client</label>
+                <input type="date" class="form-control" th:value="${date}" name="date" id="date">
+            </div>
+            <div class="my-2">
+                <button type="submit" class="btn btn-primary">Filtrer</button>
+            </div>
+        </form>
+    </div>
+
+    <h4 class="text-center bg-white p-2 shadow-sm rounded-2">Liste client</h4>
+
+    <table class="table bg-white shadow-sm">
+        <thead>
+        <tr class="text-center p-3 bg-body-tertiary">
+            <th scope="col">Nom client</th>
+            <th scope="col">Produit Achete</th>
+            <th scope="col">Date d'achat</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${clients.size() > 0}" th:each="p : ${clients}" class="text-center">
+            <td th:text="${p.getClient().getNomClient()}"></td>
+            <td th:text="${p.getProduit().getNomProduit()}">Mark</td>
+            <td th:text="${p.getVenduLe()}"></td>
+        </tr>
+        <tr th:if="${clients != null && clients.size() == 0}">
+            <td colspan="5" class="text-info text-center">Aucun(e)</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<div class="alert alert-danger text-center my-5 w-100"
+     th:if="${error != null}" th:text="${error}"></div>
+
+<div th:replace="backoffice/fragments/footer :: footer"></div>

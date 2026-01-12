@@ -1,0 +1,50 @@
+<div th:replace="backoffice/fragments/header :: header('Recette', '')"></div>
+<link rel="stylesheet" th:href="@{/css/recette-style.css}">
+
+<div class="container-fluid ">
+    <h1 class="text-center" th:text="${recette.id != null} ? 'Modification recette' : 'Création d\'un recette'">Categorie</h1>
+    <a href="/recettes">Voir liste recettes</a>
+
+    <div class="form-container d-flex align-items-center justify-content-center w-100 flex-column">
+        <form th:action="@{/recettes}" th:object="${recette}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <div class="mb-3">
+                <label for="produit" class="form-label">Produit</label>
+                <select th:field="*{produit}" id="produit" class="form-select">
+                    <option value="">Choose...</option>
+                    <option th:each="p : ${produits}" th:value="${p.getId()}" th:text="${p.getNomProduit()}"></option>
+                </select>
+                <div th:if="${#fields.hasErrors('produit')}" th:errors="*{produit}" class="alert alert-danger mt-1"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="ingredient" class="form-label">Ingredient</label>
+                <select th:field="*{ingredient}" id="ingredient" class="form-select">
+                    <option value="">Choose...</option>
+                    <option th:each="i : ${ingredients}" th:value="${i.getId()}" th:text="${i.getNom()}"></option>
+                </select>
+                <div th:if="${#fields.hasErrors('ingredient')}" th:errors="*{ingredient}" class="alert alert-danger mt-1"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="qte" class="form-label">Qte</label>
+                <input type="number" th:field="*{qte}" class="form-control" id="qte">
+                <div th:if="${#fields.hasErrors('qte')}" th:errors="*{qte}" class="alert alert-danger mt-1"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="uniteMesure" class="form-label">Unité de mesure</label>
+                <input type="text" th:field="*{uniteMesure}" class="form-control" id="uniteMesure">
+                <div th:if="${#fields.hasErrors('uniteMesure')}" th:errors="*{uniteMesure}" class="alert alert-danger mt-1"></div>
+            </div>
+
+            <div class="d-flex flex-column align-items-center justify-content-center">
+                <button type="submit" class="btn btn-primary mb-2 w-100">Enregistrer</button>
+                <button type="reset" class="btn btn-outline-warning w-100">Annuler</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div th:replace="backoffice/fragments/footer :: footer"></div>
